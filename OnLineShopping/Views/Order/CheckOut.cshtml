@@ -1,0 +1,80 @@
+﻿@model OnLineShopping.Models.Order
+
+@using System.Net.Http
+@using OnLineShopping.Utility
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpcontextaccessor
+ 
+@{
+    List<Product> products = httpcontextaccessor.HttpContext.Session.Get<List<Product>>("Products");
+    
+    if (products == null)
+        products = new List<Product>();
+   
+}
+
+<form method="post" asp-action="CheckOut" enctype="multipart/form-data">
+
+ <div class ="row">
+    <div class="col-6">
+        <dl class="row">
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNo" class="control-label"></label>
+                <input asp-for="PhoneNo" class="form-control" />
+                <span asp-validation-for="PhoneNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control"/>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrderDate" class="control-label"></label>
+                <input asp-for="OrderDate" class="form-control" />
+                <span asp-validation-for="OrderDate" class="text-danger"></span>
+            </div>
+        </dl>
+    </div> 
+    <div class="col-6">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th> 
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in products)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/uploads/" +  @item.ImageUrl)" width="200" height="200" alt="Image Not Availanle" />
+                        </td>
+                        <td>@item.ProductName</td>
+                        <td>@item.Price</td> 
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+            <div class="col-12 text-right">
+                <h3>Total Amount </h3>
+                <h3>Grand Amount : @products.Sum(c => c.Price)</h3>
+                <input type="submit" value="Place Order" class="btn btn-success" /> 
+            </div>
+    </div>
+ </div>
+ 
+</form> 
+ 

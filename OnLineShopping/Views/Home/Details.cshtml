@@ -1,0 +1,67 @@
+﻿@model OnLineShopping.Models.Product
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+<form asp-action="Details" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <div>
+    <h4>Product</h4>
+    <hr />
+    <div class="clo-1 ">
+        <div class="col-3">
+            <img src="@Url.Content("~/uploads/" + Model.ImageUrl)" width="200" height="200" alt="Image Not Available" class="img-fluid" />
+
+        </div>
+    </div>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ProductName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProductName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Price)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Price)
+        </dd> 
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ProductColor)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProductColor)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IsAvailable)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IsAvailable)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ProductTypes)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProductTypes.ProductName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SpecialTags)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SpecialTags.TagName)
+        </dd>
+        
+    </dl>
+   <br />
+    <div class="col-3"> 
+      <input type="submit" class="btn btn-info form-control" value="Add to Cart" /> 
+    </div>
+    </div>
+</form>
+<br />
+<br /> 
+<div> 
+    <input type="submit" asp-action="Index" asp-controller="Home" class="btn btn-success" value="Back to List" /> 
+</div>
